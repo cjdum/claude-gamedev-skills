@@ -16,6 +16,8 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-7a5cff">
 </p>
 
+<p align="center"><sub>Also from this project: <a href="https://github.com/cjdum/godot-pixel-camera"><b>godot-pixel-camera</b></a>, a 3D pixel-art camera for Godot with no shimmer.</sub></p>
+
 ---
 
 Ask an AI agent to "make the combat more fun" and you get vague advice and random number tweaks. These skills give it what a senior designer carries around: **named tests, exact reference data from shipped games, checklists, and a way to turn a vague playtest complaint into a measurement.**
@@ -77,21 +79,41 @@ That's it. Claude Code picks the right skill from what you ask. Use `.claude/ski
 ## From the game they were built for
 
 <p align="center">
-  <img src="media/lanterns.jpg" width="49%" alt="A lantern-lit shrine on a neon street">
-  <img src="media/market.jpg" width="49%" alt="A food market under a rail bridge">
-</p>
-<p align="center">
-  <img src="media/street.jpg" width="98.5%" alt="A rooftop food hall under a giant noodle billboard">
+  <img src="media/street_walk.webp" width="100%" alt="Walking down a painted neon street in the game">
 </p>
 
-The game's streets come from a pipeline the agents built for it. They lay the place out as plain shapes in flat label colours, an image model paints those shapes from the game camera with no light on the ground, and the painting is projected back onto the 3D shapes. Then everything is lit live: real lamps, glow from the painted signs, and a mirror floor for the wet-street reflections.
+<p align="center">
+  <img src="media/avenue_walk.webp" width="49%" alt="Crossing an avenue past a camera shop and a bookshop">
+  <img src="media/lanterns.jpg" width="49%" alt="A lantern-lit shrine on a neon street">
+</p>
+<p align="center">
+  <img src="media/street.jpg" width="49%" alt="A rooftop food hall under a giant noodle billboard">
+  <img src="media/market.jpg" width="49%" alt="A food market under a rail bridge">
+</p>
+
+Inside, the same look carries through: a corporate tower of offices, lifts and a canteen, with a dialogue and case-report UI built for the game.
+
+<p align="center">
+  <img src="media/dialogue.jpg" width="49%" alt="A night-desk conversation through a hatch, with the dialogue UI">
+  <img src="media/lift.jpg" width="49%" alt="A lift with a floor choice">
+</p>
+<p align="center">
+  <img src="media/canteen.jpg" width="49%" alt="The tower's canteen">
+  <img src="media/report.jpg" width="49%" alt="The case report screen">
+</p>
+
+### How the streets were made
+
+The agents lay each place out as plain shapes in flat label colours. An image model paints those shapes from the game camera with no light on the ground, and the painting is projected back onto the 3D shapes. Then everything is lit live: real lamps, glow from the painted signs, and a mirror floor for the wet-street reflections.
 
 <p align="center">
   <img src="media/pipeline.jpg" width="100%" alt="Left: flat label-colour blockout. Middle: the painted version. Right: in game with live light and reflections.">
   <br><sub><b>Blockout</b> → <b>painted</b> → <b>in game</b>, with live light, reflections and the player</sub>
 </p>
 
-The game and the pipeline aren't in this repo. Only the skills are.
+## More from this project
+
+- [**godot-pixel-camera**](https://github.com/cjdum/godot-pixel-camera): the game's 3D pixel-art camera as a drop-in Godot 4 node. No shimmer, no crawl, thin lines stay whole, floating text stays sharp.
 
 ## Sources and credit
 
