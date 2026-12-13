@@ -35,9 +35,20 @@ I wrote them while building a neon-noir action game in Godot with AI agents (the
 | 🌃 [`game-visual-polish`](skills/game-visual-polish/SKILL.md) | building or reviewing rooms, props, lighting, VFX, cinematics, or fixing flicker and z-fighting | Hyper Light Drifter, Diablo III and Hades art talks, environmental storytelling, a rubric for judging a screenshot, Godot 4 techniques |
 | 🔊 [`game-audio`](skills/game-audio/SKILL.md) | making, mixing or judging sound effects, music, UI sounds or babble voices | Hades, Doom, Overwatch, God of War, Celeste, Hollow Knight, loudness specs, and a way to judge audio by measurement when the agent can't listen |
 
-Each skill is a short `SKILL.md` the agent reads first, plus a `references/` folder of deep chapters it opens only when needed, so it doesn't burn context. The skills point at each other, so install all six.
+Each skill is a short `SKILL.md` the agent reads first, plus a `references/` folder of deep chapters it opens only when needed. **Cheap to keep installed:** all six descriptions add about 1,000 tokens to a session, and a skill's 4–7k tokens load only when it fires. The skills point at each other, so install all six.
 
 ## Install (30 seconds)
+
+**As a Claude Code plugin** (easiest to update). Run these inside Claude Code:
+
+```text
+/plugin marketplace add cjdum/game-dev-skills
+/plugin install game-dev-skills@game-dev-skills
+```
+
+Update later with `/plugin marketplace update game-dev-skills`.
+
+**Or copy the folders** into your skills directory:
 
 ```bash
 git clone https://github.com/cjdum/game-dev-skills.git
@@ -47,7 +58,9 @@ git clone https://github.com/cjdum/game-dev-skills.git
 cp -R game-dev-skills/skills/* ~/.claude/skills/
 ```
 
-That's it. Claude Code picks the right skill from what you ask. Use `.claude/skills/` instead to install them for one project only.
+Use `.claude/skills/` inside a project instead to install them for that project only.
+
+Either way, that's it: Claude Code picks the right skill from what you ask, so you never name one.
 
 ## Try it
 
@@ -73,6 +86,17 @@ That's it. Claude Code picks the right skill from what you ask. Use `.claude/ski
 | "Let's make this one count." | "Back already? I just sat down." |
 | "Welcome! Everything you see is for sale! Mostly you!" | "I've got your face on a mug. Twelve salvage. Thirteen signed." |
 | "Rebuilt. Again. Hold still." | "You died. Everyone does, the first time. Sit up slowly." |
+
+**The audio skill measures sound, because an agent can't hear.** `skills/game-audio/scripts/audio_check.py` (NumPy and SciPy only) reports loudness, true peak, punch, spectrum and click or beep detection, and flags files against the skill's thresholds:
+
+```text
+$ python audio_check.py files ui_beep.wav sword_hit.wav
+len    pk    tp   lufs  mmax crest onset  tpk  cent  sub  low  mid pres  air tone flat sharp  flags  file
+ 0.40  -6.2  -6.2  -13.6 -13.6   7.2     1    5   880    0    0  100    0    0  100 0.00  0.85  BEEP,SQUASHED  ui_beep.wav
+ 0.40  -1.9  -1.9  -21.2 -21.2  19.4     0    4  1016   64    2   13   19    2   69 0.28  0.67  CLICK-START,BEEP  sword_hit.wav
+```
+
+A pure tone gets flagged as a beep, and a hit with no fade-in as a click. It can also check whether the takes in a round-robin pool are different enough (`pool`), and compare a sound with a reference, band by band (`compare`).
 
 **Combat problems become numbers before anyone tunes anything.** "Too easy" turns into damage by move, time-to-kill and the damage shape per room, compared with Hades' real encounter budgets.
 

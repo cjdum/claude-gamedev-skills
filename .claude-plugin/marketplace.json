@@ -1,0 +1,16 @@
+{
+  "name": "game-dev-skills",
+  "description": "Game design skills for Claude Code, built from 395 design videos and shipped-game data.",
+  "owner": {
+    "name": "cjdum",
+    "url": "https://github.com/cjdum"
+  },
+  "plugins": [
+    {
+      "name": "game-dev-skills",
+      "source": "./",
+      "description": "Six skills that make Claude Code think like a game designer: design, combat, roguelikes, writing, visual polish, audio.",
+      "version": "1.0.0"
+    }
+  ]
+}

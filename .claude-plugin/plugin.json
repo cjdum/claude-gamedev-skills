@@ -1,0 +1,10 @@
+{
+  "name": "game-dev-skills",
+  "version": "1.0.0",
+  "description": "Six skills that make Claude Code think like a game designer: design, combat, roguelikes, writing, visual polish, audio. Built from 395 design videos and shipped-game data.",
+  "author": { "name": "cjdum", "url": "https://github.com/cjdum" },
+  "homepage": "https://github.com/cjdum/game-dev-skills",
+  "repository": "https://github.com/cjdum/game-dev-skills",
+  "license": "MIT",
+  "keywords": ["game-design", "gamedev", "roguelike", "combat", "game-writing", "game-audio", "level-design"]
+}

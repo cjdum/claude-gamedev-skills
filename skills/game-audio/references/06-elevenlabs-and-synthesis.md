@@ -55,7 +55,7 @@ Synthesis gives exact control and perfect consistency across variants. Use it fo
 
 **NumPy/SciPy notes**: generate at 48 kHz in float64, filter with `scipy.signal.butter(..., output="sos")` + `sosfilt`, band-limit any saw/square (sum harmonics below Nyquist or use PolyBLEP), end every file with a zero sample and a fade, write 24-bit or float WAV, keep a seed per variant for reproducibility. Normalise by momentary loudness, not peak.
 
-## 3. Music made by another model (Codex stems)
+## 3. Music from another source (another AI model, a composer, a library)
 
 - Treat delivered music like any asset: measure tempo, key, loudness, sections and loop points; reject what doesn't fit.
 - Never cut music by script at arbitrary times: cut only at bar lines computed from the tempo and the first downbeat (verify the downbeat by onset strength), cross-fade over 1 beat or more, keep key compatibility between joined sections (same key or a related one: relative major/minor, a fifth).
