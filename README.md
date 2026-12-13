@@ -81,7 +81,7 @@ That's it. Claude Code picks the right skill from what you ask. Use `.claude/ski
   <img src="media/market.jpg" width="49%" alt="A food market under a rail bridge">
 </p>
 <p align="center">
-  <img src="media/street.jpg" width="98.5%" alt="Shopfronts on a neon avenue">
+  <img src="media/street.jpg" width="98.5%" alt="A rooftop food hall under a giant noodle billboard">
 </p>
 
 The game's streets come from a pipeline the agents built for it. They lay the place out as plain shapes in flat label colours, an image model paints those shapes from the game camera with no light on the ground, and the painting is projected back onto the 3D shapes. Then everything is lit live: real lamps, glow from the painted signs, and a mirror floor for the wet-street reflections.
