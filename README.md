@@ -1,27 +1,41 @@
-# Game dev skills for AI agents
+<p align="center">
+  <img src="media/hero.jpg" alt="A neon street at night from the game these skills were built for" width="100%">
+</p>
 
-Six skills that teach Claude Code (and other agents that read `SKILL.md` files) how to design, judge and fix games: ideas, combat, roguelike systems, writing, visuals and audio.
+<h1 align="center">Game dev skills for AI agents</h1>
 
-These are long, sourced manuals, not prompt one-liners. Each gives the agent laws, named tests, exact reference numbers (Hades' encounter and boon data, Doom's resource loop, Hollow Knight's audio), checklists and a way to diagnose a playtest complaint like "it's boring" or "the audio sounds awful".
+<p align="center">
+  <b>Six drop-in skills that make Claude Code think like a game designer.</b><br>
+  Design · Combat · Roguelike systems · Writing · Visual polish · Audio
+</p>
 
-They were written and used during a few months of building an action game in Godot with AI agents. The project-specific notes have been taken out; what's left is general.
+<p align="center">
+  <img alt="Skills" src="https://img.shields.io/badge/skills-6-ff3e9a">
+  <img alt="Reference chapters" src="https://img.shields.io/badge/reference%20chapters-50%2B-26d7e8">
+  <img alt="Videos distilled" src="https://img.shields.io/badge/design%20videos%20distilled-395-ffb020">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-7a5cff">
+</p>
 
-## The skills
+---
 
-| Skill | Use it when you're | Built from |
+Ask an AI agent to "make the combat more fun" and you get vague advice and random number tweaks. These skills give it what a senior designer carries around: **named tests, exact reference data from shipped games, checklists, and a way to turn a vague playtest complaint into a measurement.**
+
+I wrote them while building a neon-noir action game in Godot with AI agents (the screenshots on this page are from it). They're what the agents read before designing an enemy, writing a line of dialogue, lighting a street or mixing a sound. Everything specific to that game has been taken out, so they work for any game.
+
+## What's inside
+
+| Skill | Reach for it when you're... | Built from |
 |---|---|---|
-| [`game-design`](skills/game-design/SKILL.md) | inventing, pitching, prototyping or fixing any idea, mechanic, level, tutorial or core loop | notes on every Game Maker's Toolkit video (237) and every Indie Game Clinic video (158), plus 10 chapters |
-| [`action-combat-design`](skills/action-combat-design/SKILL.md) | building enemies, telegraphs, encounters, waves, the player's verbs, difficulty curves or bosses in a top-down action game | Hades' enemy and encounter data, Doom 2016/Eternal, Hyper Light Drifter, Halo, Left 4 Dead, God of War, Dead Cells, Gungeon, Souls/Sekiro |
-| [`roguelike-design`](skills/roguelike-design/SKILL.md) | designing upgrades, offers, rarity, synergies, shops, run structure, scaling, Heat-style difficulty or meta progression | the Hades wiki's data (rooms, boons, rarity, Pact, Mirror), Dead Cells, Isaac, Slay the Spire, Risk of Rain 2, Balatro, Returnal |
-| [`game-writing`](skills/game-writing/SKILL.md) | writing or judging dialogue, barks, voices, intros, item text or a reactive dialogue system | Supergiant, Valve's Left 4 Dead rule database, Disco Elysium, Firewatch, Celeste, Undertale, Inscryption; includes an anti-AI-slop checklist |
-| [`game-visual-polish`](skills/game-visual-polish/SKILL.md) | building or reviewing rooms, props, lighting, VFX, cinematics, or fixing flicker, z-fighting and popping | art-direction talks and breakdowns (Hyper Light Drifter, Diablo III, Hades), environmental storytelling, a rubric for judging a screenshot, Godot 4 techniques |
-| [`game-audio`](skills/game-audio/SKILL.md) | making, mixing or judging sound effects, music, UI sounds or babble voices | Hades, Doom, Overwatch, God of War, Celeste, Hollow Knight, loudness specs; a protocol for judging audio by measurement when the agent can't listen |
+| 🎲 [`game-design`](skills/game-design/SKILL.md) | inventing, pitching, prototyping or fixing any idea, mechanic, level or core loop | notes on **every** Game Maker's Toolkit video (237) and Indie Game Clinic video (158), plus 10 chapters |
+| ⚔️ [`action-combat-design`](skills/action-combat-design/SKILL.md) | building enemies, telegraphs, encounters, the player's moves, difficulty curves or bosses | Hades' enemy and encounter data, Doom 2016/Eternal, Hyper Light Drifter, Halo, Left 4 Dead, God of War, Dead Cells, Gungeon, Souls/Sekiro |
+| 🔁 [`roguelike-design`](skills/roguelike-design/SKILL.md) | designing upgrades, offers, rarity, synergies, shops, run structure, scaling or meta progression | the Hades wiki's data (rooms, boons, rarity, Pact, Mirror), Dead Cells, Isaac, Slay the Spire, Risk of Rain 2, Balatro, Returnal |
+| ✍️ [`game-writing`](skills/game-writing/SKILL.md) | writing or judging dialogue, barks, character voices, intros, item text or a reactive dialogue system | Supergiant, Valve's Left 4 Dead rule database, Disco Elysium, Firewatch, Celeste, Undertale, Inscryption |
+| 🌃 [`game-visual-polish`](skills/game-visual-polish/SKILL.md) | building or reviewing rooms, props, lighting, VFX, cinematics, or fixing flicker and z-fighting | Hyper Light Drifter, Diablo III and Hades art talks, environmental storytelling, a rubric for judging a screenshot, Godot 4 techniques |
+| 🔊 [`game-audio`](skills/game-audio/SKILL.md) | making, mixing or judging sound effects, music, UI sounds or babble voices | Hades, Doom, Overwatch, God of War, Celeste, Hollow Knight, loudness specs, and a way to judge audio by measurement when the agent can't listen |
 
-Each skill has a `SKILL.md` (the short operating manual the agent reads first) and a `references/` folder of chapters it opens when it needs depth. The skills point at each other, so install them together.
+Each skill is a short `SKILL.md` the agent reads first, plus a `references/` folder of deep chapters it opens only when needed, so it doesn't burn context. The skills point at each other, so install all six.
 
-## Install
-
-Claude Code reads skills from `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+## Install (30 seconds)
 
 ```bash
 git clone https://github.com/cjdum/game-dev-skills.git
@@ -31,20 +45,61 @@ git clone https://github.com/cjdum/game-dev-skills.git
 cp -R game-dev-skills/skills/* ~/.claude/skills/
 ```
 
-Then ask for game work as usual ("design three enemies for this room", "why does this boss feel unfair?"). Claude loads the matching skill from its description. You can also name one: "use the roguelike-design skill to review my upgrade list".
+That's it. Claude Code picks the right skill from what you ask. Use `.claude/skills/` instead to install them for one project only.
 
-## Examples of what's inside
+## Try it
 
-- **A pitch gate.** `game-design` runs every idea through 13 gates before it reaches a person, including a lazy-player test ("what's the dullest way to win?") and a one-sentence game test with competing goals.
-- **Exact data to copy.** `roguelike-design` lists Hades' room types, reward odds, rarity rolls and Pact conditions, with notes on why each exists.
-- **Playtest diagnosis.** `action-combat-design` turns "too easy" or "unfair" into a measurement (damage by verb, time-to-kill, damage shape per room) before anyone touches a number.
-- **Anti-slop writing.** `game-writing` lists the tells of AI-written dialogue (16 of them, from telemetry narration to explaining the joke) with before/after rewrites.
+```text
+> Here's my game idea: a roguelike where you're a ghost possessing furniture. Pitch-check it.
+> My boss fight feels unfair. Here's the attack list and a playtest log.
+> Review these 12 upgrades. Players say the choices don't matter.
+> Rewrite this shopkeeper's lines. They sound like AI.
+> Here's a screenshot of my dungeon room. What would make it look finished?
+> The sword hit sounds weak. Fix the sound design.
+```
+
+## A taste
+
+**Every idea runs through 13 gates before a human sees it.** One of them:
+
+> **Lazy-player test.** For every move, resource and enemy, ask "what if I ignore it?" and "what will I spam?" If ignoring costs nothing, it's fake. If one move answers everything, the rest is decoration.
+
+**The writing skill knows 16 tells of AI-written dialogue** and rewrites them:
+
+| Before (AI slop) | After |
+|---|---|
+| "Let's make this one count." | "Back already? I just sat down." |
+| "Welcome! Everything you see is for sale! Mostly you!" | "I've got your face on a mug. Twelve salvage. Thirteen signed." |
+| "Rebuilt. Again. Hold still." | "You died. Everyone does, the first time. Sit up slowly." |
+
+**Combat problems become numbers before anyone tunes anything.** "Too easy" turns into damage by move, time-to-kill and the damage shape per room, compared with Hades' real encounter budgets.
+
+## From the game they were built for
+
+<p align="center">
+  <img src="media/lanterns.jpg" width="49%" alt="A lantern-lit shrine on a neon street">
+  <img src="media/market.jpg" width="49%" alt="A food market under a rail bridge">
+</p>
+<p align="center">
+  <img src="media/street.jpg" width="98.5%" alt="Shopfronts on a neon avenue">
+</p>
+
+The game's streets come from a pipeline the agents built for it. They lay the place out as plain shapes in flat label colours, an image model paints those shapes from the game camera with no light on the ground, and the painting is projected back onto the 3D shapes. Then everything is lit live: real lamps, glow from the painted signs, and a mirror floor for the wet-street reflections.
+
+<p align="center">
+  <img src="media/pipeline.jpg" width="100%" alt="Left: flat label-colour blockout. Middle: the painted version. Right: in game with live light and reflections.">
+  <br><sub><b>Blockout</b> → <b>painted</b> → <b>in game</b>, with live light, reflections and the player</sub>
+</p>
+
+The game and the pipeline aren't in this repo. Only the skills are.
 
 ## Sources and credit
 
-All content is paraphrased notes and analysis; quotes are short and attributed. Every chapter ends with its sources, with links. The video notes in `skills/game-design/references/video-notes/` are summaries of each video's argument with a link to the original: watch the videos, they're better than the notes. Game Maker's Toolkit is Mark Brown's channel; Indie Game Clinic is Joe Baxter-Webb's.
+Everything is paraphrased notes and analysis. Quotes are short and attributed, and every chapter ends with its sources and links. The video notes in `skills/game-design/references/video-notes/` summarise each video's argument and link to the original. Watch the videos: they're better than the notes. Game Maker's Toolkit is Mark Brown's channel; Indie Game Clinic is Joe Baxter-Webb's.
 
-Game names and figures belong to their owners. This project isn't affiliated with any of the studios or creators cited.
+Game names and figures belong to their owners. This project isn't affiliated with any studio or creator cited.
+
+If these help you, a ⭐ helps other people find them.
 
 ## License
 
