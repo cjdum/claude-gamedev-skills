@@ -16,7 +16,7 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-7a5cff">
 </p>
 
-<p align="center"><sub>Also from this project: <a href="https://github.com/cjdum/godot-pixel-camera"><b>godot-pixel-camera</b></a>, a 3D pixel-art camera for Godot with no shimmer.</sub></p>
+<p align="center"><sub>Also from this project: <a href="https://github.com/cjdum/godot-pixel-camera"><b>godot-pixel-camera</b></a>, a 3D pixel-art camera for Godot with no shimmer, and <a href="https://github.com/cjdum/godot-painted-places"><b>godot-painted-places</b></a>, the painted-street pipeline.</sub></p>
 
 ---
 
@@ -135,8 +135,11 @@ The agents lay each place out as plain shapes in flat label colours. An image mo
   <br><sub><b>Blockout</b> → <b>painted</b> → <b>in game</b>, with live light, reflections and the player</sub>
 </p>
 
+The pipeline is open source: [**godot-painted-places**](https://github.com/cjdum/godot-painted-places).
+
 ## More from this project
 
+- [**godot-painted-places**](https://github.com/cjdum/godot-painted-places): the painted-street pipeline. An image model paints your blockout, and it is projected back onto the 3D shapes with live light and wet-floor reflections. Includes a Codex CLI image tool.
 - [**godot-pixel-camera**](https://github.com/cjdum/godot-pixel-camera): the game's 3D pixel-art camera as a drop-in Godot 4 node. No shimmer, no crawl, thin lines stay whole, floating text stays sharp.
 
 ## Sources and credit
