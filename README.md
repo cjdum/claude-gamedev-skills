@@ -1,7 +1,7 @@
-<h1 align="center">Game Design Skills for Claude Code</h1>
+<h1 align="center">Make Claude Code Think Like a Game Designer</h1>
 
 <p align="center">
-  <b>Ask Claude Code to fix your combat, your upgrades, your dialogue or your sound,<br>and get the answer a senior game designer would give, not generic advice.</b>
+  <b>Named tests and real numbers from Hades, Doom, Slay the Spire and 395 game design videos,<br>so Claude critiques your combat, upgrades, dialogue, art and sound like a designer, not a chatbot.</b>
 </p>
 
 <p align="center">
@@ -41,6 +41,21 @@ Use `.claude/skills/` inside a project to install them for that project only. Up
 The skills are plain Markdown files, so any AI agent that can read files can use them.
 
 </details>
+
+## The difference, on a real question
+
+Same question, same model (Claude Sonnet), run once without the skills and once with them. The answers are shortened here:
+
+> *"Playtesters say my roguelike's upgrades are boring and the choices don't matter. The six upgrades are +10% damage, +15% attack speed, +20 max health, -10% dash cooldown, +5% crit, and heal 5 HP after each room. What's wrong?"*
+
+| Without the skills | With the skills |
+|---|---|
+| All six are flat stat increments with no tradeoffs or synergies. | All six fail Law 1: **an upgrade must change what the player does or sees**, not just a hidden number. |
+| Add drawbacks, add synergies, make some upgrades conditional. | Give each a visible rule: crits detonate, every 3rd hit knocks back, dashing through an enemy marks it. |
+| | Runs the **Customer Test**: no enemy or room asks for crit or knockback, so players just pick the biggest number. Fix the rooms too. |
+| | Ends with a check you can run: **watch 30 seconds after each pick. If you can't point at what changed on screen, the upgrade needs a rule.** |
+
+The first answer is fine general advice. The second names the failure, ties upgrades to your enemies, and gives you a test you can run on Monday.
 
 ## What you can ask
 
@@ -126,7 +141,8 @@ I wrote these while building a neon-noir action game in Godot with AI agents. Th
 
 </details>
 
-**Two of the game's tools are open source too:**
+**More tools from the same game:**
+- [**codex-imagegen**](https://github.com/cjdum/codex-imagegen): give Claude Code image generation, on the ChatGPT plan you already pay for. No API key.
 - [**godot-ai-paintover**](https://github.com/cjdum/godot-ai-paintover): turn a grey-box level into a hand-painted one. An image model paints it, and Godot projects the paint back onto the 3D and lights it live. Every street above was made this way.
 - [**godot-3d-pixel-art**](https://github.com/cjdum/godot-3d-pixel-art): make a 3D game look like crisp pixel art with no shimmer. One node.
 
