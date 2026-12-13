@@ -24,7 +24,7 @@ Each skill has a `SKILL.md` (the short operating manual the agent reads first) a
 Claude Code reads skills from `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
 
 ```bash
-git clone https://github.com/<you>/game-dev-skills.git
+git clone https://github.com/cjdum/game-dev-skills.git
 ```
 
 ```bash
