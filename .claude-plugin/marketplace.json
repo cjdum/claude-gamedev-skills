@@ -10,7 +10,7 @@
       "name": "game-dev-skills",
       "source": "./",
       "description": "Six skills that make Claude Code think like a game designer: design, combat, roguelikes, writing, visual polish, audio.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
